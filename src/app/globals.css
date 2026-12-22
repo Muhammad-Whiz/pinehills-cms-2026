@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+  --background: #f7f7f4;
+  --foreground: #101613;
+  --card: #ffffff;
+  --card-foreground: #101613;
+  --popover: #ffffff;
+  --popover-foreground: #101613;
+  --primary: #0b3d2e;
+  --primary-foreground: #f2efe6;
+  --secondary: #eef0ec;
+  --secondary-foreground: #16211c;
+  --muted: #f0f1ee;
+  --muted-foreground: #5d6660;
+  --accent: #f2f0e9;
+  --accent-foreground: #16211c;
+  --destructive: #b3382c;
+  --destructive-foreground: #fdf6f4;
+  --border: #e4e6e0;
+  --input: #dfe2da;
+  --ring: #0b3d2e;
+  --gold: #b08a2e;
+  --gold-soft: #d8c48a;
+  --chart-1: #0d5c46;
+  --chart-2: #b08a2e;
+  --chart-3: #3d7ea6;
+  --chart-4: #8a5a9e;
+  --chart-5: #c2664b;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #16211c;
+  --sidebar-primary: #0b3d2e;
+  --sidebar-primary-foreground: #f2efe6;
+  --sidebar-accent: #f2f0e9;
+  --sidebar-accent-foreground: #16211c;
+  --sidebar-border: #e4e6e0;
+  --sidebar-ring: #0b3d2e;
+}
+
+.dark {
+  --background: #0c100e;
+  --foreground: #eceee9;
+  --card: #121713;
+  --card-foreground: #eceee9;
+  --popover: #121713;
+  --popover-foreground: #eceee9;
+  --primary: #dbe4dc;
+  --primary-foreground: #0c100e;
+  --secondary: #1a201c;
+  --secondary-foreground: #eceee9;
+  --muted: #1a201c;
+  --muted-foreground: #9aa39c;
+  --accent: #1a201c;
+  --accent-foreground: #eceee9;
+  --destructive: #e0574a;
+  --border: #232a25;
+  --input: #2a322c;
+  --ring: #7fa893;
+  --gold: #d8c48a;
+  --sidebar: #10140f;
+  --sidebar-foreground: #eceee9;
+  --sidebar-primary: #7fa893;
+  --sidebar-primary-foreground: #0c100e;
+  --sidebar-accent: #1a201c;
+  --sidebar-accent-foreground: #eceee9;
+  --sidebar-border: #232a25;
+  --sidebar-ring: #7fa893;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-plex), ui-serif, Georgia, serif;
+  --font-script: var(--font-pinyon), cursive;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  /* refined scrollbar */
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--foreground) 14%, transparent);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--foreground) 26%, transparent);
+    background-clip: content-box;
+    border: 2px solid transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility font-script {
+  font-family: var(--font-script);
+}
+
+/* Ken-Burns drift for the login scene */
+@keyframes kenburns {
+  0% { transform: scale(1.06) translateY(0); }
+  50% { transform: scale(1.14) translateY(-1.6%); }
+  100% { transform: scale(1.06) translateY(0); }
+}
+@utility animate-kenburns {
+  animation: kenburns 26s ease-in-out infinite;
+}
+
+@keyframes sheen {
+  0% { transform: translateX(-130%) skewX(-16deg); }
+  100% { transform: translateX(230%) skewX(-16deg); }
+}
+@utility animate-sheen {
+  animation: sheen 7s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@utility animate-floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+/* grain overlay for cinematic depth */
+@utility bg-grain {
+  background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 3px 3px;
+}

@@ -1,0 +1,6 @@
+.gitignore
+node_modules
+dev.log
+/assets
+/scripts
+data
